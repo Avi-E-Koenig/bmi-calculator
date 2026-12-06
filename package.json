@@ -1,0 +1,14 @@
+{
+  "name": "bmi-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "sass --no-source-map scss/main.scss build/css/main.css",
+    "watch": "sass --watch scss/main.scss build/css/main.css",
+    "serve": "browser-sync start --server --files \"index.html, build/css/*.css, js/*.js\""
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "sass": "^1.108.2"
+  }
+}

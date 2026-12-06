@@ -1,22 +1,31 @@
-# Frontend Mentor - Body Mass Index Calculator
+# Frontend Mentor - Body Mass Index calculator solution
 
-![Design preview for the Body Mass Index Calculator coding challenge](./preview.jpg)
+This is a solution to the [Body Mass Index calculator challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/body-mass-index-calculator-brrBkfSz1T). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [Accessibility trade-offs](#accessibility-trade-offs)
+  - [What I learned](#what-i-learned)
+  - [Accessibility checks](#accessibility-checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+A BMI calculator in metric or imperial units that shows the score, the weight class and the healthy weight range as you type. Built as part of Frontend Mentor's Introduction to web accessibility path and reviewed against WCAG 2.2 AA, with one known exception where the design's own colours fall short (see [Accessibility trade-offs](#accessibility-trade-offs)).
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this body mass index calculator page and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - Select whether they want to use metric or imperial units
 - Enter their height and weight
@@ -24,94 +33,101 @@ Your users should be able to:
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The page at 1440px: the hero title on a light-blue gradient, and the calculator with Metric selected, 185 cm and 80 kg entered, and a blue result panel reading Your BMI is 23.4, a healthy weight, ideal weight between 63.3kgs and 85.2kgs](./screenshots/desktop-metric.jpg)
 
-### Expected behaviour
+![The calculator at 1440px with Imperial selected: 5 ft 11 in and 11 st 4 lbs, and a result of 22.0 with an ideal weight between 9st 6lbs and 12st 10lbs](./screenshots/desktop-imperial.jpg)
 
-Below you will find the BMI ranges and their weight classifications. Based on the person's BMI results, add their weight classification to the sentence "Your BMI suggests you’re" within the results component.
+<img src="./screenshots/mobile-welcome.jpg" alt="The page on a 375px phone before any input: centred title, the calculator with empty height and weight fields showing 0, and a Welcome panel asking for height and weight." width="375">
 
-- Underweight: BMI less than 18.5
-- Healthy weight: BMI 18.5 to 24.9
-- Overweight: BMI 25 to 29.9
-- Obese: BMI 30 or greater
+### Links
 
-Add the individual's healthy weight range based on the lower and upper BMI categorisations and the person's height.
+- Solution URL: [My Frontend Mentor profile](https://www.frontendmentor.io/profile/Avi-E-Koenig) (the direct link follows once the solution is posted)
+- Repository URL: [github.com/Avi-E-Koenig/bmi-calculator](https://github.com/Avi-E-Koenig/bmi-calculator)
+- Live Site URL: [avi-e-koenig.github.io/bmi-calculator](https://avi-e-koenig.github.io/bmi-calculator/)
 
-## Where to find everything
+## My process
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. You can download the design file on the platform. **Please be sure not to share them with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+Colours, type, spacing and the radio and field states come from the Figma file. Positions were compared with the Figma frames at 375px, 768px and 1440px, in the empty, metric and imperial states.
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized. Some are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+### Built with
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+- Semantic HTML5: labelled `<section>`s, native radio buttons in a `<fieldset>`, `<label>`s for every input, and lists for the tips and the limitation cards
+- CSS Grid and Flexbox, mobile first, with `em` breakpoints (48em, 75em) so the layout follows the user's text size
+- Sass (modules and tokens)
+- Plain JavaScript in two ES modules: [`js/bmi.js`](./js/bmi.js) holds the maths and conversions as pure functions; [`js/main.js`](./js/main.js) wires them to the page
+- Unit tests with Node's built-in `node:test`, run in the deploy workflow before every build
+- Inter 4, self-hosted (variable weight, latin subset, SIL Open Font License)
+- GitHub Actions to test, build and deploy to GitHub Pages
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+### Running it locally
 
-## Using AI coding assistants
+The compiled CSS goes to `build/`. Browsers block ES modules on `file://`, so it needs a local server:
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```bash
+npm ci
+npm run build
+npm test
+npm run serve
+```
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### Decisions the design left open
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+- **No Calculate button.** The design has none, so the result updates as you type. That also means nothing is ever submitted, so the calculator is a `<section>` named by its heading, not a `<form>`.
+- **When the result appears:** the Welcome panel stays until height and weight are both valid numbers above zero. Clear a field or type 0 and Welcome comes back.
+- **Switching units converts what you typed** instead of clearing it: 185 cm and 80 kg become 6 ft 1 in and 12 st 8 lbs, and back. Inches and pounds are rounded, and 12 in or 14 lbs carry over to the next foot or stone.
+- **Inside an imperial pair, an empty field counts as 0,** so "6 ft" with no inches works.
+- **The class follows the number you see.** A BMI of 24.96 shows as 25.0, so it reads "overweight", not "a healthy weight".
+- **Imperial ranges drop the part-pound** (9st 6.65lbs → "9st 6lbs"): that's what the design's 5 ft 11 in example shows. Metric ranges round to one decimal, as in the design.
+- **Screen readers hear the result once you stop typing.** The visible result changes on every keystroke; a hidden status line repeats it one second after the last one, so a screen reader reads "Your BMI is 23.4. Your BMI suggests you're a healthy weight…" once instead of at every digit.
+- **Units:** the visible "cm", "ft" and so on are tied to their inputs, with the full word for screen readers ("ft (feet)"). Each imperial pair is a `<fieldset>` with Height or Weight as its legend. One Figma frame labels both pairs "Height"; the second is Weight here.
+- **Added: a focus ring.** The design's Active field state is a blue border; the field gets that on hover, and on focus a second pixel of blue around the whole box. Radios get a blue outline.
+- **A hidden heading for the tips** ("Tips for a healthy weight"), so the three tips sit under their own `<h2>` in the heading outline.
+- **Inter 4 instead of the starter's Inter 3.** Inter 3 runs about 1.5% wider and broke the hero text on different words from the design.
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+### Accessibility trade-offs
 
-## Building your project
+- **The hero paragraph on phones and tablets: grey on the light-blue gradient falls to 4.17:1** where the gradient is darkest, at the right end of the lines, under the 4.5:1 that WCAG 1.4.3 Contrast (Minimum) asks for. Most of the paragraph is above 4.5:1, and on desktop the text ends before the gradient gets that dark (4.51:1 at worst). This is the design's own colour, kept as designed.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### What I learned
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the design files to GitHub. With these premium challenges, please be sure not to share the design files in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+**A `<form>` with no submit button is the wrong element.** My first version was a form, and html-validate flagged it against WCAG technique H32. Nothing here is submitted: it's a live calculator. A labelled section keeps it a landmark without promising a submit.
 
-## Deploying your project
+**Keeping the maths away from the DOM made it testable.** Both worked examples from the design (23.4 metric, 22.0 imperial with "9st 6lbs - 12st 10lbs") are unit tests, and so are the class boundaries and the rounding and carry rules:
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+```js
+test('classification uses the rounded BMI shown on screen', () => {
+  const bmi = calculateBmi(24.96, 1);
+  assert.equal(formatBmi(bmi), '25.0');
+  assert.equal(classify(bmi), 'overweight');
+});
+```
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**200% text needs px for the frames around text.** At a 32px default font, the hero, card and field paddings in rem doubled too and left the inputs no room on a 320px screen. The insets are px now, the large titles are capped with `min(rem, vw)`, and the unit options and imperial pairs wrap when they no longer fit.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**A legend ignores flex gap.** The imperial fieldsets lay out as blocks, with a margin under the legend instead.
 
-## Create a custom `README.md`
+### Accessibility checks
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- Keyboard and mouse, scripted, in Chromium, Firefox and WebKit: Tab order, arrow keys between the unit radios, typing both systems' values, the design's two examples, the Welcome fallback on empty or zero input, the conversions in both directions, the class boundaries, and the delayed announcement.
+- axe-core (WCAG 2.2 A/AA and best practices) at 1440px and 375px, empty, with a metric result and with an imperial result: no violations. axe can't read colours over the gradient, so those were measured by hand (above).
+- html-validate: no errors.
+- A sweep from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text, in both unit systems: no overflow.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### Continued development
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- Test with a real screen reader (NVDA and VoiceOver), not only in scripted checks.
+- Explain impossible values (say, 5 cm tall) instead of showing their BMI.
 
-## Submitting your solution
+### AI Collaboration
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- I chose the stack (Sass and plain JavaScript) and how switching units behaves. Claude imported the Figma file, read the values from it, and drafted the markup, Sass, JavaScript, tests and this README.
+- Scripted checks compared the build with the Figma frames, ran the calculator by keyboard in three browser engines, ran axe-core in each state, and swept screen sizes, zoom and text size.
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the design files to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+## Author
 
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)

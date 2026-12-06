@@ -27,6 +27,7 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
       - name: Collect site files
         run: |

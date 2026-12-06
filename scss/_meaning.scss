@@ -1,0 +1,117 @@
+@use "tokens" as *;
+
+.meaning {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 4rem; // 64px below the form
+
+  @media (min-width: $tablet) {
+    flex-direction: row;
+    gap: 4.5rem;
+    margin-top: 5.5rem;
+    padding-inline: 40px;
+    overflow-x: clip; // the photo bleeds off the left edge
+  }
+
+  @media (min-width: $desktop) {
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 75.5rem; // 1160px + gutters
+    margin: 0 auto;
+    padding: 3.25rem 24px 5.375rem; // photo top 52px, bottom 86px
+    overflow-x: visible;
+  }
+}
+
+// Photo standing on a rounded light-blue block. The starter photo is
+// trimmed at the top, so it sits on the block's bottom edge and the top
+// margin restores the design's 533px box (91px = 19.4% of the photo width).
+.meaning__photo {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-inline: 2rem;
+
+  img {
+    width: 19.4375rem; // 311px
+    height: auto;
+    margin-top: 3.75rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 6rem 0 0; // 96px
+    background-color: $photo-bg;
+    border-radius: 2rem;
+  }
+
+  @media (min-width: $tablet) {
+    flex: none;
+    width: 27.1875rem; // 435px
+    margin-left: -9.75rem; // 116px off the screen + the 40px gutter
+    padding: 0 0 0 4.625rem; // photo 74px in
+
+    img {
+      width: 22.5625rem; // 361px
+      margin-top: 4.375rem;
+    }
+
+    &::before {
+      inset: 7rem 0 0; // 112px
+    }
+  }
+
+  @media (min-width: $desktop) {
+    width: 35.25rem; // 564px
+    margin-left: 0;
+    padding-left: 3rem;
+
+    img {
+      width: 29.25rem; // 468px
+      margin-top: 5.6875rem;
+    }
+
+    &::before {
+      inset: 9.0625rem 0 0; // 145px
+    }
+  }
+}
+
+.meaning__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 20.5rem; // 328px
+  margin-inline: 24px;
+
+  @media (min-width: $tablet) {
+    flex: 1;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  @media (min-width: $desktop) {
+    flex: none;
+    width: 29.0625rem; // 465px
+    margin-top: 11.5rem; // title 236px below the section top
+    align-self: flex-start;
+  }
+}
+
+.meaning__curve {
+  display: none;
+
+  @media (min-width: $desktop) {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 2.9375rem; // 1192px from the left at 1440px
+    width: 5.3125rem; // 85px
+    height: auto;
+  }
+}

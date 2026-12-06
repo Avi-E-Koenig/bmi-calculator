@@ -3,83 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your body mass index (BMI) in metric or imperial units and see your healthy weight range.">
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
+  <link rel="stylesheet" href="./build/css/main.css">
+
   <title>Frontend Mentor | Body Mass Index Calculator</title>
 </head>
 <body>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <img class="hero__logo" src="./assets/images/logo.svg" alt="" width="64" height="64">
+        <div class="hero__content">
+          <div class="hero__text">
+            <h1 class="hero__title" id="hero-title">Body Mass <span class="hero__title-line">Index Calculator</span></h1>
+            <p>
+              Better understand your weight in relation to your height using our
+              body mass index (BM) calculator. While BMI is not the sole determinant
+              of a healthy weight, it offers a valuable starting point to evaluate
+              your overall health and well-being.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  Body Mass Index Calculator
+    <section class="meaning" aria-labelledby="meaning-title">
+      <div class="meaning__photo">
+        <img src="./assets/images/image-man-eating.webp" alt="" width="468" height="442">
+      </div>
+      <div class="meaning__text">
+        <h2 class="section-title" id="meaning-title">What your BMI result means</h2>
+        <p>
+          A BMI range of 18.5 to 24.9 is considered a 'healthy weight.' Maintaining a
+          healthy weight may lower your chances of experiencing health issues later on,
+          such as obesity and type 2 diabetes. Aim for a nutritious diet with reduced
+          fat and sugar content, incorporating ample fruits and vegetables. Additionally,
+          strive for regular physical activity, ideally about 30 minutes daily for
+          five days a week.
+        </p>
+      </div>
+      <img class="meaning__curve" src="./assets/images/pattern-curved-line-left.svg" alt="" width="86" height="201">
+    </section>
 
-  Better understand your weight in relation to your height using our 
-  body mass index (BM) calculator. While BMI is not the sole determinant 
-  of a healthy weight, it offers a valuable starting point to evaluate 
-  your overall health and well-being.
+    <section class="tips" aria-labelledby="tips-title">
+      <h2 class="visually-hidden" id="tips-title">Tips for a healthy weight</h2>
+      <ul class="tips__list">
+        <li class="tip">
+          <img src="./assets/images/icon-eating.svg" alt="" width="64" height="64">
+          <div class="tip__text">
+            <h3 class="tip__title">Healthy eating</h3>
+            <p>
+              Healthy eating promotes weight control, disease prevention, better digestion,
+              immunity, mental clarity, and mood.
+            </p>
+          </div>
+        </li>
+        <li class="tip">
+          <img src="./assets/images/icon-exercise.svg" alt="" width="64" height="64">
+          <div class="tip__text">
+            <h3 class="tip__title">Regular exercise</h3>
+            <p>
+              Exercise improves fitness, aids weight control, elevates mood, and reduces disease
+              risk, fostering wellness and longevity.
+            </p>
+          </div>
+        </li>
+        <li class="tip">
+          <img src="./assets/images/icon-sleep.svg" alt="" width="64" height="64">
+          <div class="tip__text">
+            <h3 class="tip__title">Adequate sleep</h3>
+            <p>
+              Sleep enhances mental clarity, emotional stability, and physical wellness, promoting
+              overall restoration and rejuvenation.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-  Enter your details below
-
-  Metric
-  Imperial
-
-  Height
-  Weight
-
-  Your BMI is...
-
-  <!-- add score -->
-
-  Your BMI suggests you're <!-- add classification -->. 
-  Your ideal weight is between <!-- add range -->.
-
-  What your BMI result means
-
-  A BMI range of 18.5 to 24.9 is considered a 'healthy weight.' Maintaining a 
-  healthy weight may lower your chances of experiencing health issues later on, 
-  such as obesity and type 2 diabetes. Aim for a nutritious diet with reduced 
-  fat and sugar content, incorporating ample fruits and vegetables. Additionally, 
-  strive for regular physical activity, ideally about 30 minutes daily for 
-  five days a week.
-
-  Healthy eating
-  Healthy eating promotes weight control, disease prevention, better digestion, 
-  immunity, mental clarity, and mood.
-
-  Regular exercise
-  Exercise improves fitness, aids weight control, elevates mood, and reduces disease 
-  risk, fostering wellness and longevity.
-
-  Adequate sleep
-  Sleep enhances mental clarity, emotional stability, and physical wellness, promoting 
-  overall restoration and rejuvenation.
-
-  Limitations of BMI
-
-  Although BMI is often a practical indicator of healthy weight, it is not suited for 
-  every person. Specific groups should carefully consider their BMI outcomes, and in 
-  certain cases, the measurement may not be beneficial to use.
-
-  Gender
-  The development and body fat composition of girls and boys vary with age. Consequently, 
-  a child's age and gender are considered when evaluating their BMI.
-
-  Age
-  In aging individuals, increased body fat and muscle loss may cause BMI to underestimate 
-  body fat content.
-
-  Muscle
-  BMI may misclassify muscular individuals as overweight or obese, as it doesn't 
-  differentiate muscle from fat.
-
-  Pregnancy
-  Expectant mothers experience weight gain due to their growing baby. Maintaining a 
-  healthy pre-pregnancy BMI is advisable to minimise health risks for both mother 
-  and child.
-
-  Race
-  Certain health concerns may affect individuals of some Black and Asian origins at 
-  lower BMIs than others. To learn more, it is advised to discuss this with your 
-  GP or practice nurse.
-
+    <section class="limitations" aria-labelledby="limitations-title">
+      <div class="limitations__intro">
+        <h2 class="section-title" id="limitations-title">Limitations of BMI</h2>
+        <p>
+          Although BMI is often a practical indicator of healthy weight, it is not suited for
+          every person. Specific groups should carefully consider their BMI outcomes, and in
+          certain cases, the measurement may not be beneficial to use.
+        </p>
+      </div>
+      <img class="limitations__curve" src="./assets/images/pattern-curved-line-right.svg" alt="" width="95" height="123">
+      <ul class="limitations__list">
+        <li class="limit limit--gender">
+          <h3 class="limit__title">
+            <img src="./assets/images/icon-gender.svg" alt="" width="32" height="32">
+            Gender
+          </h3>
+          <p>
+            The development and body fat composition of girls and boys vary with age. Consequently,
+            a child's age and gender are considered when evaluating their BMI.
+          </p>
+        </li>
+        <li class="limit limit--age">
+          <h3 class="limit__title">
+            <img src="./assets/images/icon-age.svg" alt="" width="32" height="32">
+            Age
+          </h3>
+          <p>
+            In aging individuals, increased body fat and muscle loss may cause BMI to underestimate
+            body fat content.
+          </p>
+        </li>
+        <li class="limit limit--muscle">
+          <h3 class="limit__title">
+            <img src="./assets/images/icon-muscle.svg" alt="" width="32" height="32">
+            Muscle
+          </h3>
+          <p>
+            BMI may misclassify muscular individuals as overweight or obese, as it doesn't
+            differentiate muscle from fat.
+          </p>
+        </li>
+        <li class="limit limit--pregnancy">
+          <h3 class="limit__title">
+            <img src="./assets/images/icon-pregnancy.svg" alt="" width="32" height="32">
+            Pregnancy
+          </h3>
+          <p>
+            Expectant mothers experience weight gain due to their growing baby. Maintaining a
+            healthy pre-pregnancy BMI is advisable to minimise health risks for both mother
+            and child.
+          </p>
+        </li>
+        <li class="limit limit--race">
+          <h3 class="limit__title">
+            <img src="./assets/images/icon-race.svg" alt="" width="32" height="32">
+            Race
+          </h3>
+          <p>
+            Certain health concerns may affect individuals of some Black and Asian origins at
+            lower BMIs than others. To learn more, it is advised to discuss this with your
+            GP or practice nurse.
+          </p>
+        </li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>

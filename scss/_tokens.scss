@@ -1,0 +1,23 @@
+// Design tokens from the Figma variables
+$blue-900: #253347; // headings, entered values
+$blue-500: #345ff6; // units, radio, result panel
+$blue-100: #e1e7fe; // selected radio halo
+$grey-500: #5e6e85; // body text, labels, field borders
+$white: #fff;
+$photo-bg: #e7f5fe; // behind the result photo (not a named variable)
+
+// colors/gradient/1: transparent cyan → light blue
+$gradient: linear-gradient(90deg, rgba(214, 252, 254, 0) 0%, #d6e6fe 100%);
+
+$font: "Inter", sans-serif;
+$regular: 400;
+$semibold: 600;
+$bold: 700;
+
+$shadow: 16px 32px 56px 0 rgba(143, 174, 207, 0.25);
+$radius-card: 1rem; // 16px
+$radius-field: 0.75rem; // 12px
+$radius-band: 2.1875rem; // 35px, hero and tips backgrounds
+
+$tablet: 48em; // 768px
+$desktop: 75em; // 1200px: hero text and form fit side by side (1160px + gutters)

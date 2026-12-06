@@ -1,0 +1,117 @@
+@use "tokens" as *;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 2rem 24px 0; // px gutters keep room for the form at 200% text
+
+  // gradient band behind the top of the hero
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 40.5625rem; // 649px
+    background: $gradient;
+    border-radius: 0 0 $radius-band $radius-band;
+  }
+
+  @media (min-width: $tablet) {
+    padding: 2rem 40px 0;
+
+    &::before {
+      height: 40rem; // 640px
+    }
+  }
+
+  @media (min-width: $desktop) {
+    padding: 5.5rem 24px 0;
+
+    min-height: 46.0625rem; // 737px: the band's height; a taller form extends the section
+
+    &::before {
+      inset: 0 auto auto 0;
+      width: calc(50% + 2.375rem); // 1002px of 1440px: ends 38px past the centre
+      height: 46.0625rem;
+    }
+  }
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 43rem; // 688px, tablet content width
+  margin-inline: auto;
+
+  @media (min-width: $tablet) {
+    gap: 2.5rem;
+  }
+
+  @media (min-width: $desktop) {
+    align-items: stretch;
+    gap: 1.5rem;
+    max-width: 72.5rem; // 1160px
+  }
+}
+
+.hero__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+
+  @media (min-width: $desktop) {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+
+  @media (min-width: $tablet) {
+    gap: 2.5rem;
+  }
+
+  @media (min-width: $desktop) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+
+  @media (min-width: $desktop) {
+    flex: 1;
+    gap: 2rem;
+    padding-top: 4.5rem;
+    text-align: start;
+
+    p {
+      max-width: 29.0625rem; // 465px
+    }
+  }
+}
+
+.hero__title {
+  font-size: min(3rem, 14vw); // vw cap: "Calculator" at 200% text would overflow a 320px screen
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+
+  @media (min-width: $desktop) {
+    font-size: 4rem;
+  }
+}
+
+// The design breaks the title after "Mass" at every size
+.hero__title-line {
+  display: block;
+}

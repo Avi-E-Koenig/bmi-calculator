@@ -1,0 +1,81 @@
+@use "tokens" as *;
+
+.tips {
+  position: relative;
+  isolation: isolate;
+  margin-top: 4.5rem;
+  padding: 3rem 24px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: $gradient;
+    opacity: 0.25;
+  }
+
+  @media (min-width: $tablet) {
+    margin-top: 6rem;
+    padding: 3.125rem 40px;
+  }
+
+  @media (min-width: $desktop) {
+    margin-top: 0;
+    padding: 6rem 24px;
+
+    &::before {
+      inset: 0.625rem 2.375rem 0.625rem 0.625rem; // 1392 × 402px inside the 1440 × 422px section
+      border-radius: $radius-band;
+    }
+  }
+}
+
+.tips__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 43rem;
+  margin-inline: auto;
+
+  @media (min-width: $desktop) {
+    flex-direction: row;
+    gap: 2rem;
+    max-width: 72.5rem;
+  }
+}
+
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  img {
+    flex: none;
+  }
+
+  @media (min-width: $tablet) {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: $desktop) {
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+}
+
+.tip__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tip__title {
+  font-size: min(1.5rem, 7.5vw);
+  line-height: 1.8125rem; // 29px
+  letter-spacing: -0.05em;
+}

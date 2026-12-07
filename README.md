@@ -43,7 +43,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor profile](https://www.frontendmentor.io/profile/Avi-E-Koenig) (the direct link follows once the solution is posted)
+- Solution URL: [BMI calculator on Frontend Mentor](https://www.frontendmentor.io/solutions/bmi-calculator-live-result-unit-conversion-sass-vanilla-js-U_xqyuST5O)
 - Repository URL: [github.com/Avi-E-Koenig/bmi-calculator](https://github.com/Avi-E-Koenig/bmi-calculator)
 - Live Site URL: [avi-e-koenig.github.io/bmi-calculator](https://avi-e-koenig.github.io/bmi-calculator/)
 
